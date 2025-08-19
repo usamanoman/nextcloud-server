@@ -538,7 +538,7 @@ export default {
 				t('settings', 'Remote wipe of devices'),
 				{
 					type: OC.dialogs.YES_NO_BUTTONS,
-					confirm: t('settings', 'Wipe {userid}\'s devices', { userid }),
+					confirm: t('settings', 'Wipe {userid}'s devices', { userid }),
 					confirmClasses: 'error',
 					cancel: t('settings', 'Cancel'),
 				},
@@ -547,7 +547,7 @@ export default {
 						this.loading.wipe = true
 						this.loading.all = true
 						this.$store.dispatch('wipeUserDevices', userid)
-							.then(() => showSuccess(t('settings', 'Wiped {userid}\'s devices', { userid })), { timeout: 2000 })
+							.then(() => showSuccess(t('settings', 'Wiped {userid}'s devices', { userid })), { timeout: 2000 })
 							.finally(() => {
 								this.loading.wipe = false
 								this.loading.all = false
@@ -671,11 +671,11 @@ export default {
 			const userid = this.user.id
 			await confirmPassword()
 			OC.dialogs.confirmDestructive(
-				t('settings', 'Fully delete {userid}\'s account including all their personal files, app data, etc.', { userid }),
+				t('settings', 'Fully delete {userid}'s account including all their personal files, app data, etc.', { userid }),
 				t('settings', 'Account deletion'),
 				{
 					type: OC.dialogs.YES_NO_BUTTONS,
-					confirm: t('settings', 'Delete {userid}\'s account', { userid }),
+					confirm: t('settings', 'Delete {userid}'s account', { userid }),
 					confirmClasses: 'error',
 					cancel: t('settings', 'Cancel'),
 				},
@@ -715,6 +715,7 @@ export default {
 		async updateDisplayName() {
 			this.loading.displayName = true
 			try {
+				await confirmPassword()
 				await this.$store.dispatch('setUserData', {
 					userid: this.user.id,
 					key: 'displayname',
@@ -763,6 +764,7 @@ export default {
 				this.editedMail = this.user.email
 			} else {
 				try {
+					await confirmPassword()
 					await this.$store.dispatch('setUserData', {
 						userid: this.user.id,
 						key: 'email',

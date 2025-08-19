@@ -1165,6 +1165,14 @@ class UsersController extends AUserDataOCSController {
 				$value = mb_strtolower(trim($value));
 				if (filter_var($value, FILTER_VALIDATE_EMAIL) || $value === '') {
 					$targetUser->setSystemEMailAddress($value);
+					try {
+						$userAccount = $this->accountManager->getAccount($targetUser);
+						$userProperty = $userAccount->getProperty(IAccountManager::PROPERTY_EMAIL);
+						$userProperty->setValue($value);
+						$this->accountManager->updateAccount($userAccount);
+					} catch (PropertyDoesNotExistException $e) {
+						// ignore if property does not exist
+					}
 				} else {
 					throw new OCSException('', 101);
 				}
